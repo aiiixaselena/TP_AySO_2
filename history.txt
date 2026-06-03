@@ -1,0 +1,23 @@
+   71  sudo apt install lvm2
+   72  lsblk
+   73  sudo wipefs -a /dev/sdc
+   74  sudo wipefs -a /dev/sdd
+   75  sudo wipefs -a /dev/sde
+   76  sudo pvcreate /dev/sdc /dev/sdd /dev/sde
+   77  sudo vgcreate datos /dev/sdc /dev/sdd /dev/sde
+   78  sudo lvcreate -L 1G -n www datos
+   79  sudo lvcreate -L 4G -n salvas datos
+   80  sudo mkfs.ext4 /dev/datos/www
+   81  sudo mkfs.ext4 /dev/datos/salvas
+   82  sudo mkdir /mnt/www
+   83  sudo mkdir /mnt/salvas
+   84  sudo mount /dev/datos/www /mnt/www
+   85  sudo mount /dev/datos/salvas /mnt/salvas
+   86  sudo lvextend -L +1G /dev/datos/www
+   87  sudo vgdisplay vg0
+   88  sudo vgdisplay www
+   89  sudo lvreduce -L -100M --resizefs /dev/datos/salvas
+   90  sudo lvextend -L +1G /dev/datos/www
+   91  sudo resize2fs /dev/datos/www
+   92  history
+   93  history > history.txt
